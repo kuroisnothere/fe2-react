@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
-import { Table } from "antd";
+import { Button, Table } from "antd";
 import axios from "axios";
+import { Link } from "react-router-dom";
 
 function Lab4() {
     const { data } = useQuery({
@@ -14,6 +15,16 @@ function Lab4() {
         { title: "Tên truyện", dataIndex: "name" },
         { title: "Hình ảnh", dataIndex: "image" },
         { title: "Tác giả", dataIndex: "author" },
+        {
+      title: "Actions",
+      render: (record: any) => {
+        return (
+          <Button danger>
+            <Link to={`/edit/${record.id}`}>Edit</Link>
+          </Button>
+        );
+      },
+    },
     ];
 
     return (
